@@ -57,9 +57,9 @@ const PLAN={
  tags:[['Koken',165,340],['Eten',280,190],['Zitten',300,800],['Werken',60,980]],
  kok:[276,345,340,760],bankoog:[405,772,180,250]},
 64:{naam:'64 Eiland met nis',tekst:'Eiland met krukken, keukenwand met een nis en een verborgen deur naar de voorraadkamer. De kat ligt bij het straatraam.',
- muur:'M83 114H95V267H83ZM0 458H196V469H0ZM0 579H105V590H0ZM178 579H185V590H178ZM185 469H196V613H185ZM185 693H196V900H185ZM0 790H185V802H0ZM83 267H95V386H83Z',
- tafel:[320,450,140,80],bank:[364,654],hocker:[297,666],tv:197,rij:183,hal:[[95,731,89,58]],kruk:[[377,142.5,'r'],[377,237.5,'r']],
- tags:[['Koken',218,150],['Eten',390,490],['Zitten',290,810],['Werken',60,980],['Voorraad',60,400]],
+ muur:'M83 114H95V267H83ZM0 458H186V469H0ZM0 579H95V590H0ZM168 579H175V590H168ZM175 469H186V613H175ZM175 693H186V900H175ZM0 790H175V802H0ZM83 267H95V386H83Z',
+ hm:10,tafel:[280,440,180,80],per:2,bank:[364,654],hocker:[297,666],tv:187,rij:173,hal:[[95,731,79,58]],kruk:[[377,147.5,'r'],[377,232.5,'r']],
+ tags:[['Koken',218,150],['Eten',370,475],['Zitten',290,810],['Werken',60,980],['Voorraad',60,400]],
  kok:[218,215,420,600],bankoog:[405,766,190,300]},
 65:{naam:'65 Tafel met bank',tekst:'Dezelfde keuken als 64, met de eettafel een kwartslag gedraaid en een bank tegen de muur. De kat ligt bij het straatraam.',
  muur:'M83 114H95V267H83ZM0 458H196V469H0ZM0 579H105V590H0ZM178 579H185V590H178ZM185 469H196V613H185ZM185 693H196V900H185ZM0 790H185V802H0ZM83 267H95V386H83Z',
@@ -131,8 +131,8 @@ const KEUKEN={
  pot(18,436,6,20,m.pasta,BLAD);pot(32,440,5,14,m.creme,BLAD);doos(44,452,24,2.5,BLAD,BLAD+34,m.eikd);rol(16,408,7,BLAD,BLAD+24,m.zwart);
  kast(1,150,60,116,'o',[[39,[1]],[77,[1,2,2]]],BLAD-4);doos(0,149,62,117.5,BLAD-4,BLAD,m.blad);koffie(6,199);plank(1,212,22,53,146);pot(12,228,5,12,m.stof2,150);pot(12,248,5,9,m.groen,150);
  vast(0,149,62,309);vast(61,386,276,102)},
-64(om=1){ // naar de foto: hoge kasten met een nis, eiland in hout met beenruimte onder het blad; om=1 is 64: eiland van 240 met het dichte deel aan de tafelkant en twee klapstoelen onder de trap; om=0 is 65: eiland van 220 met het dichte deel aan de terraskant
- const E=(y,d)=>om?430-y-d:y,e0=om?95:105,L=om?240:220,ks=(L-60)/2-11,z=m.zand,n=m.noot,t=m.steen;
+64(om=1){ // naar de foto: hoge kasten met een nis, eiland in hout met beenruimte onder het blad; om=1 is 64: dichte deel van het eiland aan de tafelkant en twee klapstoelen onder de trap; om=0 is 65: dichte deel aan de terraskant
+ const E=(y,d)=>om?430-y-d:y,e0=105,L=220,ks=(L-60)/2-11,z=m.zand,n=m.noot,t=m.steen;
  kast(95,114,60,152,'o',[[58,[1]],[60,[1]],[34,[1,2,2]]],BLAD-4,n);doos(95,114,61,152,BLAD-4,BLAD,t);doos(95,114,1.5,152,BLAD,146,t);spoel(127,145,BLAD);zijk(95,112,62,2,0,279,z);
  kast(95,266,60,60,'o',[[60,[42,44,58,76]]],KAST,z);oven(95,266,'o');kast(95,326,60,60,'o',[[60,[1,1.55]]],KAST,z);
  for(const y of[266,326]){doos(96,y,58,60,KAST,278.5,m.romp);doos(154,y+.3,2,59.4,KAST+.3,279,z)}doos(95,266,60,120,278.5,279,z);doos(95,385,60,1.2,KAST,279,z);
@@ -166,12 +166,12 @@ const gevel=()=>{ // vier buitenmuren, elk een eigen groep met binnenrichting
  const r=[[42,141],[215,421]];L(-30,42,0,H,0,32,m.muur);L(141,215,0,H,0,32,m.muur);L(421,482,0,H,0,32,m.muur);for(const[a,b]of r){L(a,b,0,55,0,32,m.muur);L(a,b,232,H,0,32,m.muur);L(a,b,55,232,15,18,m.glas);L(a,b,55,58,-3,20,m.wit);for(const x of b-a>120?[a,(2*a+b)/3-3,(a+2*b)/3-3,b-6]:[a,b-6])L(x,x+6,55,232,12,21,m.kozijn);L(a,b,55,61,12,21,m.kozijn);L(a,b,226,232,12,21,m.kozijn)}
  doos(-30,TG-320,520,288,-14,-4,m.deck)};
 const bouw=k=>{const P=PLAN[k];if(G){sc.remove(G);G.traverse(o=>o.geometry&&o.geometry.dispose())}G=new T.Group();sc.add(G);blad=null;buiten=[];laag=[];hoogte=[];bots=[];zaad=7;
- const om=[[0,TG],[460,TG],[460,964],[0,1080]];veel(om,-6,0,m.vloer,[[[0,600],[83,600],[83,790],[0,790]]]);veel([[0,469],[185,469],[185,579],[0,579]],0,.6,m.tegel);
+ const om=[[0,TG],[460,TG],[460,964],[0,1080]];veel(om,-6,0,m.vloer,[[[0,600],[83,600],[83,790],[0,790]]]);const hm=P.hm||0;veel([[0,469],[185-hm,469],[185-hm,579],[0,579]],0,.6,m.tegel);
  plafond=veel(om,HOOG,HOOG+8,m.wit,[[[0,TG+.1],[83,TG+.1],[83,308],[0,308]]]);const d2=doos(-30,TG-32,140,330,500,502,m.muur);hoogte.push(plafond,d2,doos(83,TG,2,328-TG,HOOG,500,m.muur),doos(0,328,85,2,HOOG,500,m.muur),doos(-2,TG,2,328-TG,HOOG,500,m.muur),doos(0,TG-2,85,2,HOOG,500,m.muur));doos(0,600,83,190,-190,-185,m.eikd);
  gevel();
  for(const q of P.muur.matchAll(/M(\S+) (\S+)H(\S+)V(\S+)H/g)){const[x,y,x1,y1]=q.slice(1).map(Number),o=doos(x,y,x1-x,y1-y,0,HOOG,m.muur);const kap=doos(x,y,x1-x,y1-y,114,115,m.snee);laag.push([o,1,kap]);vast(x,y,x1-x,y1-y)}
- hoogte.push(doos(185,613,11,80,210,HOOG,m.muur),doos(105,579,73,11,210,HOOG,m.muur));
- const td=doos(105,582,73,4,1,210,m.wit);laag.push([td,1]);doos(197,533,4,80,1,210,m.kastw).name='schuif';laag.push([G.children[G.children.length-1],1]);
+ hoogte.push(doos(185-hm,613,11,80,210,HOOG,m.muur),doos(105-hm,579,73,11,210,HOOG,m.muur));
+ const td=doos(105-hm,582,73,4,1,210,m.wit);laag.push([td,1]);doos(197-hm,533,4,80,1,210,m.kastw).name='schuif';laag.push([G.children[G.children.length-1],1]);
  trapOp();[[[83,686],[83,600],[34,600]],[[83,686],[34,600],[0,600],[0,638]],[[83,686],[0,638],[0,686]]].concat([0,1,2,3].map(i=>[[0,686+i*26],[83,686+i*26],[83,712+i*26],[0,712+i*26]])).forEach((p,i)=>veel(p,-24-i*20,-20-i*20,m.eik));doos(83,686,12,104,0,115,m.muur);vast(83,686,12,104);vast(0,600,83,190);vast(0,TG,83,257-TG);
  for(const[a,b,c]of[[0,600,1],[84,600,1]])doos(a-1,b,c,190,-185,0,m.muur);doos(0,599,83,1,-185,0,m.muur);doos(0,790,83,1,-185,0,m.muur);
  if(P.trapdeur){onderTrap(...P.trapdeur);vast(83,86,12,P.trapdeur[1]-86)}
@@ -184,7 +184,7 @@ const bouw=k=>{const P=PLAN[k];if(G){sc.remove(G);G.traverse(o=>o.geometry&&o.ge
   zacht(232,y+12,205,200,0,1.6,m.kleed,4,.6);if(P.salon){const[a,b]=P.salon;rol(a,b,25,34,38,m.eik);rol(a,b,3,2,34,m.zwart);rol(a,b,15,1,3,m.zwart);pot(a+6,b-5,5,8,m.creme,38);vast(a-25,b-25,50,50)}
   doos(P.tv,717,5,122,82,152,m.zwart);const s=doos(P.tv+5,719,.4,118,84,150,M(0x101518,.15));s.castShadow=false}
  if(P.fauteuil){const[x,y]=P.fauteuil;zacht(x,y,76,76,12,42,m.groen,12,4);zacht(x,y,76,18,30,78,m.groen,8,5);zacht(x,y,14,76,30,58,m.groen,7,4);zacht(x+62,y,14,76,30,58,m.groen,7,4);vast(x,y,76,76)}
- {const[x,y,w,d]=P.tafel;zacht(x,y,w,d,72,76,m.eik,8,1);for(const[a,b]of[[14,10],[w-20,10],[14,d-16],[w-20,d-16]])doos(x+a,y+b,6,6,0,72,m.eikd);vast(x,y,w,d);const om=d>w;if(P.eetbank){const a=y+d/2-86;doos(425,a,34,172,0,41,m.eik);zacht(421,a,38,172,41,48,m.creme,4,2);for(let i=0;i<3;i++)zacht(449,a+3+i*56,10,54,52,84,m.stof2,4,3);vast(421,a,39,172)}const n=Math.max(w,d)<170?2:3;for(let i=0;i<n;i++){const s=(om?y+d/2:x+w/2)+(n==2?i*64-54:i*60-82);if(om){stoel(x-30,s,'w');if(!P.eetbank)stoel(x+w-14,s,'e')}else{stoel(s,y-30,'n');stoel(s,y+d-14,'s')}}pot(x+w/2,y+d/2,7,18,m.creme,76);for(let i=0;i<7;i++){const b=zet(new T.SphereGeometry(.05,8,6),m.blad2);b.scale.y=1.7;b.position.set(X(x+w/2)+Math.cos(i*2.4)*.07,1.02+i*.02,Z(y+d/2)+Math.sin(i*2.4)*.07)}
+ {const[x,y,w,d]=P.tafel;zacht(x,y,w,d,72,76,m.eik,8,1);for(const[a,b]of[[14,10],[w-20,10],[14,d-16],[w-20,d-16]])doos(x+a,y+b,6,6,0,72,m.eikd);vast(x,y,w,d);const om=d>w;if(P.eetbank){const a=y+d/2-86;doos(425,a,34,172,0,41,m.eik);zacht(421,a,38,172,41,48,m.creme,4,2);for(let i=0;i<3;i++)zacht(449,a+3+i*56,10,54,52,84,m.stof2,4,3);vast(421,a,39,172)}const n=P.per||3;for(let i=0;i<n;i++){const s=(om?y+d/2:x+w/2)+(n==2?i*64-54:i*60-82);if(om){stoel(x-30,s,'w');if(!P.eetbank)stoel(x+w-14,s,'e')}else{stoel(s,y-30,'n');stoel(s,y+d-14,'s')}}pot(x+w/2,y+d/2,7,18,m.creme,76);for(let i=0;i<7;i++){const b=zet(new T.SphereGeometry(.05,8,6),m.blad2);b.scale.y=1.7;b.position.set(X(x+w/2)+Math.cos(i*2.4)*.07,1.02+i*.02,Z(y+d/2)+Math.sin(i*2.4)*.07)}
   for(const a of[-42,42]){const px=x+w/2+(om?0:a),py=y+d/2+(om?a:0),kp=zet(new T.CylinderGeometry(.04,.19,.18,32,1,true),M(0x34403c,.5,{side:T.DoubleSide}));kp.position.set(X(px),1.62,Z(py));const b=zet(new T.SphereGeometry(.05,12,10),m.licht);b.position.set(X(px),1.57,Z(py));b.castShadow=false;const s=doos(px-.4,py-.4,.8,.8,170,HOOG,m.zwart);hoogte.push(kp,b,s)}}
  for(const q of P.kruk)kruk(...q);
  doos(1,905,65,145,72,75,m.eik);for(const[a,b]of[[4,909],[58,909],[4,1042],[58,1042]])doos(a,b,4,4,0,72,m.zwart);doos(14,955,3,46,86,114,m.zwart);doos(12,974,8,8,75,88,m.zwart);doos(32,962,13,34,75,76.5,m.wit);vast(1,905,65,145);zacht(64,963,46,44,44,52,m.lila,9,3);zacht(103,965,7,40,60,96,m.lila,3,2);rol(87,985,3,8,44,m.zwart);rol(87,985,22,4,7,m.zwart);vast(64,961,46,48);
