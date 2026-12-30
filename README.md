@@ -1,6 +1,6 @@
 # Benedenverdieping in 3D
 
-Interactieve weergave van twee indelingen (63 en 64) van een woonverdieping van 4,60 m breed.
+Interactieve weergave van vier indelingen (61, 63, 64 en 65) van een woonverdieping van 4,60 m breed.
 
 - **Realistisch**: kijk 360 graden rond en loop van plek naar plek (`panorama/`, doorgerekend met Blender Cycles).
 - **Getekend**: draai om het huis heen of loop vrij rond (three.js via cdnjs).
