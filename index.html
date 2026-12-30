@@ -58,8 +58,8 @@ const PLAN={
  kok:[276,345,340,760],bankoog:[405,772,180,250]},
 64:{naam:'64 Eiland met nis',tekst:'Eiland met krukken, keukenwand met een nis en een verborgen deur naar de voorraadkamer. De kat ligt bij het straatraam.',
  muur:'M83 114H95V267H83ZM0 458H196V469H0ZM0 579H105V590H0ZM178 579H185V590H178ZM185 469H196V613H185ZM185 693H196V900H185ZM0 790H185V802H0ZM83 267H95V386H83Z',
- tafel:[280,440,180,80],bank:[364,654],hocker:[297,666],tv:197,rij:183,hal:[[95,731,89,58]],kruk:[[377,147.5,'r'],[377,232.5,'r']],
- tags:[['Koken',218,150],['Eten',370,475],['Zitten',290,810],['Werken',60,980],['Voorraad',60,400]],
+ tafel:[320,450,140,80],bank:[364,654],hocker:[297,666],tv:197,rij:183,hal:[[95,731,89,58]],kruk:[[377,142.5,'r'],[377,237.5,'r']],
+ tags:[['Koken',218,150],['Eten',390,490],['Zitten',290,810],['Werken',60,980],['Voorraad',60,400]],
  kok:[218,215,420,600],bankoog:[405,766,190,300]},
 65:{naam:'65 Tafel met bank',tekst:'Dezelfde keuken als 64, met de eettafel een kwartslag gedraaid en een bank tegen de muur. De kat ligt bij het straatraam.',
  muur:'M83 114H95V267H83ZM0 458H196V469H0ZM0 579H105V590H0ZM178 579H185V590H178ZM185 469H196V613H185ZM185 693H196V900H185ZM0 790H185V802H0ZM83 267H95V386H83Z',
@@ -131,16 +131,16 @@ const KEUKEN={
  pot(18,436,6,20,m.pasta,BLAD);pot(32,440,5,14,m.creme,BLAD);doos(44,452,24,2.5,BLAD,BLAD+34,m.eikd);rol(16,408,7,BLAD,BLAD+24,m.zwart);
  kast(1,150,60,116,'o',[[39,[1]],[77,[1,2,2]]],BLAD-4);doos(0,149,62,117.5,BLAD-4,BLAD,m.blad);koffie(6,199);plank(1,212,22,53,146);pot(12,228,5,12,m.stof2,150);pot(12,248,5,9,m.groen,150);
  vast(0,149,62,309);vast(61,386,276,102)},
-64(om=1){ // naar de foto: hoge kasten met een nis, eiland in hout met beenruimte onder het blad; om: dichte deel van het eiland aan de tafelkant (64), anders aan de terraskant (65)
- const E=(y,d)=>om?430-y-d:y,z=m.zand,n=m.noot,t=m.steen;
+64(om=1){ // naar de foto: hoge kasten met een nis, eiland in hout met beenruimte onder het blad; om=1 is 64: eiland van 240 met het dichte deel aan de tafelkant en twee klapstoelen onder de trap; om=0 is 65: eiland van 220 met het dichte deel aan de terraskant
+ const E=(y,d)=>om?430-y-d:y,e0=om?95:105,L=om?240:220,ks=(L-60)/2-11,z=m.zand,n=m.noot,t=m.steen;
  kast(95,114,60,152,'o',[[58,[1]],[60,[1]],[34,[1,2,2]]],BLAD-4,n);doos(95,114,61,152,BLAD-4,BLAD,t);doos(95,114,1.5,152,BLAD,146,t);spoel(127,145,BLAD);zijk(95,112,62,2,0,279,z);
  kast(95,266,60,60,'o',[[60,[42,44,58,76]]],KAST,z);oven(95,266,'o');kast(95,326,60,60,'o',[[60,[1,1.55]]],KAST,z);
  for(const y of[266,326]){doos(96,y,58,60,KAST,278.5,m.romp);doos(154,y+.3,2,59.4,KAST+.3,279,z)}doos(95,266,60,120,278.5,279,z);doos(95,385,60,1.2,KAST,279,z);
  hoogte.push(doos(95,114,59,152,KAST,279,z),doos(95,112,59,274,279,HOOG,m.muur),doos(98,116,2,148,KAST-1,KAST,m.licht));for(let i=0;i<3;i++)hoogte.push(doos(154,114.3+i*50.66,2,50.06,KAST+.3,279,z));
  doos(96,114,24,152,146,150,t);doos(97,116,2,148,144.8,146,m.licht);for(let i=0;i<5;i++)if(i!=2)pot(108,134+i*28,5+i%2,8+i%3*5,[m.creme,m.stof2,m.groen][i%3],150);doos(100,180,12,20,150,168,m.eikd);
- kast(280,106,60,218,'w',[[69,[1,2,2]],[80,[1,2,2]],[69,[1,2,2]]],BLAD-4,n);kast(340,E(106,50),40,50,'o',[[50,[1]]],BLAD-4,n);doos(339,E(156,168),2,168,0,BLAD-4,n);zijk(280,E(105,1.5),100,1.5,0,BLAD-4,n);zijk(280,E(323,1.5),61,1.5,0,BLAD-4,n);doos(340,E(155,1.5),40,1.5,0,BLAD-4,n);
- doos(279,104,102,222,BLAD-4,BLAD,t);vuur(311,215,BLAD,0);rol(347,E(128,0),15,BLAD,BLAD+3,m.eik,16);pot(347,E(128,0),6,10,m.creme,BLAD+3);koffie(97,243);
- voorraad(z);vast(95,112,61,275);vast(279,104,102,222);vast(0,268,31,190)}};
+ kast(280,e0+1,60,L-2,'w',[[ks,[1,2,2]],[80,[1,2,2]],[ks,[1,2,2]]],BLAD-4,n);kast(340,E(e0+1,50),40,50,'o',[[50,[1]]],BLAD-4,n);doos(339,E(e0+51,L-52),2,L-52,0,BLAD-4,n);zijk(280,E(e0,1.5),100,1.5,0,BLAD-4,n);zijk(280,E(e0+L-2,1.5),61,1.5,0,BLAD-4,n);doos(340,E(e0+50,1.5),40,1.5,0,BLAD-4,n);
+ doos(279,e0-1,102,L+2,BLAD-4,BLAD,t);vuur(311,215,BLAD,0);rol(347,E(e0+23,0),15,BLAD,BLAD+3,m.eik,16);pot(347,E(e0+23,0),6,10,m.creme,BLAD+3);if(om)for(const x of[78,72]){for(const y of[204,245])doos(x,y,2.4,2.4,0,86,m.eikd);doos(x,206,2,39,38,74,m.creme);doos(x,204,3,43,76,86,m.eikd)};koffie(97,243);
+ voorraad(z);vast(95,112,61,275);vast(279,e0-1,102,L+2);vast(0,268,31,190)}};
 KEUKEN[65]=()=>KEUKEN[64](0);
 // trap: 3 verdreven treden en 12 rechte onder 50 graden (21 cm op, 17,6 cm aan), samen 315 cm
 const TAN=Math.tan(50*Math.PI/180),AAN=21/TAN,onder=y=>55+(y-114)*TAN;
@@ -184,7 +184,7 @@ const bouw=k=>{const P=PLAN[k];if(G){sc.remove(G);G.traverse(o=>o.geometry&&o.ge
   zacht(232,y+12,205,200,0,1.6,m.kleed,4,.6);if(P.salon){const[a,b]=P.salon;rol(a,b,25,34,38,m.eik);rol(a,b,3,2,34,m.zwart);rol(a,b,15,1,3,m.zwart);pot(a+6,b-5,5,8,m.creme,38);vast(a-25,b-25,50,50)}
   doos(P.tv,717,5,122,82,152,m.zwart);const s=doos(P.tv+5,719,.4,118,84,150,M(0x101518,.15));s.castShadow=false}
  if(P.fauteuil){const[x,y]=P.fauteuil;zacht(x,y,76,76,12,42,m.groen,12,4);zacht(x,y,76,18,30,78,m.groen,8,5);zacht(x,y,14,76,30,58,m.groen,7,4);zacht(x+62,y,14,76,30,58,m.groen,7,4);vast(x,y,76,76)}
- {const[x,y,w,d]=P.tafel;zacht(x,y,w,d,72,76,m.eik,8,1);for(const[a,b]of[[14,10],[w-20,10],[14,d-16],[w-20,d-16]])doos(x+a,y+b,6,6,0,72,m.eikd);vast(x,y,w,d);const om=d>w;if(P.eetbank){const a=y+d/2-86;doos(425,a,34,172,0,41,m.eik);zacht(421,a,38,172,41,48,m.creme,4,2);for(let i=0;i<3;i++)zacht(449,a+3+i*56,10,54,52,84,m.stof2,4,3);vast(421,a,39,172)}for(let i=0;i<3;i++){const s=(om?y+d/2:x+w/2)-82+i*60;if(om){stoel(x-30,s,'w');if(!P.eetbank)stoel(x+w-14,s,'e')}else{stoel(s,y-30,'n');stoel(s,y+d-14,'s')}}pot(x+w/2,y+d/2,7,18,m.creme,76);for(let i=0;i<7;i++){const b=zet(new T.SphereGeometry(.05,8,6),m.blad2);b.scale.y=1.7;b.position.set(X(x+w/2)+Math.cos(i*2.4)*.07,1.02+i*.02,Z(y+d/2)+Math.sin(i*2.4)*.07)}
+ {const[x,y,w,d]=P.tafel;zacht(x,y,w,d,72,76,m.eik,8,1);for(const[a,b]of[[14,10],[w-20,10],[14,d-16],[w-20,d-16]])doos(x+a,y+b,6,6,0,72,m.eikd);vast(x,y,w,d);const om=d>w;if(P.eetbank){const a=y+d/2-86;doos(425,a,34,172,0,41,m.eik);zacht(421,a,38,172,41,48,m.creme,4,2);for(let i=0;i<3;i++)zacht(449,a+3+i*56,10,54,52,84,m.stof2,4,3);vast(421,a,39,172)}const n=Math.max(w,d)<170?2:3;for(let i=0;i<n;i++){const s=(om?y+d/2:x+w/2)+(n==2?i*64-54:i*60-82);if(om){stoel(x-30,s,'w');if(!P.eetbank)stoel(x+w-14,s,'e')}else{stoel(s,y-30,'n');stoel(s,y+d-14,'s')}}pot(x+w/2,y+d/2,7,18,m.creme,76);for(let i=0;i<7;i++){const b=zet(new T.SphereGeometry(.05,8,6),m.blad2);b.scale.y=1.7;b.position.set(X(x+w/2)+Math.cos(i*2.4)*.07,1.02+i*.02,Z(y+d/2)+Math.sin(i*2.4)*.07)}
   for(const a of[-42,42]){const px=x+w/2+(om?0:a),py=y+d/2+(om?a:0),kp=zet(new T.CylinderGeometry(.04,.19,.18,32,1,true),M(0x34403c,.5,{side:T.DoubleSide}));kp.position.set(X(px),1.62,Z(py));const b=zet(new T.SphereGeometry(.05,12,10),m.licht);b.position.set(X(px),1.57,Z(py));b.castShadow=false;const s=doos(px-.4,py-.4,.8,.8,170,HOOG,m.zwart);hoogte.push(kp,b,s)}}
  for(const q of P.kruk)kruk(...q);
  doos(1,905,65,145,72,75,m.eik);for(const[a,b]of[[4,909],[58,909],[4,1042],[58,1042]])doos(a,b,4,4,0,72,m.zwart);doos(14,955,3,46,86,114,m.zwart);doos(12,974,8,8,75,88,m.zwart);doos(32,962,13,34,75,76.5,m.wit);vast(1,905,65,145);zacht(64,963,46,44,44,52,m.lila,9,3);zacht(103,965,7,40,60,96,m.lila,3,2);rol(87,985,3,8,44,m.zwart);rol(87,985,22,4,7,m.zwart);vast(64,961,46,48);
