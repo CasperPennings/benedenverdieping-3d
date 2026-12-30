@@ -27,6 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #punten button{position:absolute;left:0;top:0;background:var(--p);border-radius:22px;box-shadow:0 2px 10px #0005}
 #punten button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--a);margin-inline-end:8px}
 #laad{position:absolute;left:50%;top:16px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:6px;background:var(--p);font-size:15px;white-space:nowrap}
+#labels{position:absolute;left:16px;top:12px}#labels[aria-pressed=false]{background:var(--p)}
 #luik{position:absolute;right:16px;top:12px;background:var(--p)}
 [hidden]{display:none!important}
 @media(max-width:520px){h1{font-size:18px}nav{width:100%}nav button{flex:1 1 40%;font-size:14px;line-height:1.15;padding:4px 6px;overflow-wrap:normal}}
@@ -34,6 +35,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style></head><body>
 <header><h1>Benedenverdieping in 3D</h1><nav id="soort" aria-label="Weergave"><button id="w-echt">Realistisch</button><button id="w-tek">Getekend</button></nav><nav id="plan" aria-label="Indeling"></nav></header>
 <main><canvas id="c" tabindex="0" aria-label="3D-weergave van de gekozen indeling"></canvas><div id="tags" aria-hidden="true"></div><div id="punten"></div><p id="laad" role="status" hidden></p><p id="wacht">De 3D-weergave wordt geladen…</p><p id="tip" hidden></p>
+<button id="labels" aria-pressed="true">Labels</button>
 <button id="luik" hidden></button>
 <div id="loop" hidden><button id="vooruit" aria-label="Stap vooruit">↑</button><button id="achteruit" aria-label="Stap achteruit">↓</button></div></main>
 <footer><div id="kijk" role="group" aria-label="Kijkpunt"></div><p id="tekst"></p></footer>
@@ -184,8 +186,8 @@ const kies=(s,snel)=>{if(k<63&&s=='zij'||k<64&&s=='kast')s='huis';$('s-zij').hid
 const pas=()=>{const a=cv.clientWidth/Math.max(1,cv.clientHeight);af=a<1?Math.min(25,Math.max(16.5,9.6/a)):15.5};
 // realistische weergave: vooraf doorgerekende 360-gradenbeelden op vaste plekken; [naam, x, y, kijk naar x, y, andere plekken in het zicht, omhoog of omlaag]
 let echt=false,plek=null,beeldT=0,fout='';const OOG=155;
-const PLEK={63:{keuken:['Keuken',300,345,110,330,['terras','binnen']],terras:['Terraskant',405,85,170,360,['keuken']],binnen:['Binnenkomst',290,595,280,300,['keuken','zit']],zit:['Zithoek en kat',238,900,385,962,['binnen'],-.42]},
-64:{keuken:['Keuken',217,250,160,60,['terras','kast']],terras:['Terraskant',250,65,190,330,['keuken']],kast:['Voorraaddeur',245,392,60,410,['keuken','binnen'],-.12],binnen:['Binnenkomst',235,600,330,300,['kast','zit']],zit:['Zithoek en kat',245,900,385,962,['binnen'],-.42]}};
+const PLEK={63:{keuken:['Keuken',300,345,110,330,['terras','binnen']],terras:['Terraskant',405,85,170,360,['keuken']],binnen:['Binnenkomst',290,595,280,300,['keuken','zit']],zit:['Zithoek',238,900,385,962,['binnen'],-.42]},
+64:{keuken:['Keuken',217,250,160,60,['terras','kast']],terras:['Terraskant',250,65,190,330,['keuken']],kast:['Voorraaddeur',245,392,60,410,['keuken','binnen'],-.12],binnen:['Binnenkomst',235,600,330,300,['kast','zit']],zit:['Zithoek',245,900,385,962,['binnen'],-.42]}};
 const ps=new T.Scene(),bolG=new T.SphereGeometry(20,64,40);bolG.scale(-1,1,1);bolG.rotateY(-Math.PI/2);
 const bol=[0,1].map(()=>{const b=new T.Mesh(bolG,new T.MeshBasicMaterial({color:0xffffff,toneMapped:false,transparent:true,opacity:0,depthWrite:false}));ps.add(b);return b});bol[1].renderOrder=1;
 const klaar=new Map(),haal=n=>{if(klaar.has(n))return klaar.get(n);const p=fetch('panorama/'+n+'.jpg').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(d=>new Promise((ok,mis)=>{const u=URL.createObjectURL(d);new T.TextureLoader().load(u,t=>{URL.revokeObjectURL(u);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;t.generateMipmaps=false;t.anisotropy=R.capabilities.getMaxAnisotropy();ok(t)},undefined,mis)}));klaar.set(n,p);p.catch(()=>klaar.delete(n));
@@ -198,7 +200,9 @@ const toon=async draai=>{const n=beeldnaam(),b=setTimeout(()=>{if(beeldnaam()==n
 const ga=(s,draai)=>{if(!PLEK[k][s])s='keuken';const nieuw=plek!=s;plek=s;if(s!='kast'&&openDoel)luik(0,1);for(const b of $('kijk').children)b.setAttribute('aria-pressed',b.dataset.s==s);$('luik').hidden=s!='kast';if(nieuw||draai)$('punten').innerHTML='';toon(draai)};
 const knoppen=()=>{$('kijk').innerHTML=echt?Object.entries(PLEK[k]).map(([s,p])=>`<button id="s-${s}" data-s="${s}">${p[0]}</button>`).join(''):KIJK.map(([s,t])=>`<button id="s-${s}" data-s="${s}">${t}</button>`).join('')};
 const soort=e=>{echt=e;$('tekst').textContent=PLAN[k].tekst+(e?' Meubels, kleuren en uitzicht zijn een voorbeeld.':'');anim=null;$('w-echt').setAttribute('aria-pressed',e);$('w-tek').setAttribute('aria-pressed',!e);$('punten').innerHTML='';melding('');knoppen();
- if(e){for(const t of $('tags').children)t.hidden=true;stand='bol';$('loop').hidden=true;$('tip').hidden=false;$('tip').textContent='Sleep om rond te kijken, tik op een plek om erheen te gaan';ga(plek||'keuken',1)}else{luik(0,1);kies('huis')}vuil=true};
+ if(e){for(const t of $('tags').children)t.hidden=true;stand='bol';$('loop').hidden=true;$('tip').hidden=false;$('tip').textContent='Sleep om rond te kijken, kies een plek om erheen te gaan';ga(plek||'keuken',1)}else{luik(0,1);kies('huis')}vuil=true};
+const labels=aan=>{$('labels').setAttribute('aria-pressed',aan);$('tags').hidden=$('punten').hidden=!aan;vuil=true};let labelsAan=true;try{labelsAan=localStorage.getItem('labels')!='uit'}catch(e){}labels(labelsAan);
+$('labels').onclick=()=>{labelsAan=!labelsAan;labels(labelsAan);try{localStorage.setItem('labels',labelsAan?'aan':'uit')}catch(e){}};
 $('soort').onclick=e=>{if(e.target.id=='w-echt'&&!echt)soort(true);if(e.target.id=='w-tek'&&echt)soort(false)};$('punten').onclick=e=>{const s=e.target.dataset.s;if(s){ga(s);cv.focus({preventScroll:true})}};
 const plan=n=>{k=n;bouw(n);for(const b of $('plan').children)b.setAttribute('aria-pressed',b.dataset.k==n);$('tags').innerHTML=tags.map(t=>`<span>${t[0]}</span>`).join('');if(echt)soort(true);else{$('tekst').textContent=PLAN[n].tekst;kies(stand)}if(location.hash!='#plan-'+n)try{history.replaceState(null,'','#plan-'+n)}catch(e){}};
 $('plan').innerHTML=Object.keys(PLAN).map(n=>`<button id="p${n}" data-k="${n}">${PLAN[n].naam}</button>`).join('');knoppen();
